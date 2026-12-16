@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Портфолио проектов — Юрий Ильчук</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        Портфолио
+      </a>
+      <button class="button button-primary" id="add-project" type="button">
+        <span class="plus-icon" aria-hidden="true"></span>
+        Добавить проект
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Юрий Ильчук</p>
+        <h1 id="page-title">Мои проекты</h1>
+        <p>Учебные и личные проекты по веб-разработке.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit"></div>
+        <div class="hero-window">
+          <span class="window-dots"></span>
+          <span class="window-code">&lt;/&gt;</span>
+        </div>
+        <span class="hero-spark">✳</span>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div class="catalog-title">
+          <h2 id="catalog-title">Каталог</h2>
+          <span class="count" id="project-count" aria-live="polite"></span>
+        </div>
+        <div class="catalog-controls">
+          <search class="search">
+            <label class="sr-only" for="project-search">Поиск по названию</label>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="project-search" type="search" placeholder="Поиск по названию" maxlength="100">
+          </search>
+          <div class="view-switch" role="group" aria-label="Вид каталога">
+            <button type="button" data-view="grid" aria-label="Сетка" aria-pressed="true" title="Сетка">
+              <span class="grid-icon" aria-hidden="true"></span>
+            </button>
+            <button type="button" data-view="list" aria-label="Список" aria-pressed="false" title="Список">
+              <span class="list-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="filters" id="project-filters" role="group" aria-label="Фильтр по технологиям" hidden>
+        <button class="filter" type="button" id="all-technologies" aria-pressed="true">Все технологии</button>
+        <div class="filter-tags" id="technology-tags"></div>
+      </div>
+
+      <p class="message" id="catalog-message">Загружаем проекты…</p>
+      <button class="button button-secondary message-action" id="catalog-action" type="button" hidden></button>
+      <ul class="projects" id="projects" aria-label="Проекты"></ul>
+      <div class="sr-only" id="feedback" role="status"></div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Юрий Ильчук · 932403</span>
+    <span>Портфолио проектов</span>
+  </footer>
+
+  <template id="project-template">
+    <li class="project-item">
+      <article class="project-card">
+        <div class="cover" aria-hidden="true">
+          <div class="cover-art"><span></span><span></span><span></span></div>
+        </div>
+        <div class="project-content">
+          <time></time>
+          <h3><button class="project-open" type="button"></button></h3>
+          <p class="project-description"></p>
+          <ul class="tags" aria-label="Технологии"></ul>
+        </div>
+      </article>
+    </li>
+  </template>
+
+  <dialog id="project-detail" aria-labelledby="detail-title">
+    <div class="dialog-heading">
+      <div>
+        <time id="detail-date"></time>
+        <h2 id="detail-title" tabindex="-1" autofocus></h2>
+      </div>
+      <form method="dialog">
+        <button class="close-button" type="submit" aria-label="Закрыть">×</button>
+      </form>
+    </div>
+    <p class="detail-description" id="detail-description"></p>
+    <ul class="tags" id="detail-tags" aria-label="Технологии"></ul>
+    <a class="project-link" id="detail-link" target="_blank" rel="noopener noreferrer" hidden>Открыть проект ↗</a>
+    <div class="dialog-actions">
+      <button class="button button-quiet-danger" id="delete-project" type="button">Удалить</button>
+      <button class="button button-primary" id="edit-project" type="button">Редактировать</button>
+    </div>
+  </dialog>
+
+  <dialog id="project-editor" aria-labelledby="editor-title">
+    <div class="dialog-heading">
+      <h2 id="editor-title">Новый проект</h2>
+      <button class="close-button" id="close-editor" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <form class="editor-form" id="editor-form">
+      <label>Название
+        <input name="title" required maxlength="100" autofocus>
+      </label>
+      <label>Описание
+        <textarea name="description" rows="3" required maxlength="2000"></textarea>
+      </label>
+      <div>
+        <label>Технологии
+          <input name="tech_stack" required maxlength="394" placeholder="HTML, CSS, JavaScript" aria-describedby="technology-hint">
+        </label>
+        <small id="technology-hint">Укажите до 12 технологий через запятую.</small>
+      </div>
+      <label>Ссылка <span class="optional">(необязательно)</span>
+        <input name="link" type="url" maxlength="500" placeholder="https://example.com">
+      </label>
+      <label>Дата проекта
+        <input name="date" type="date" required min="0001-01-01" max="9999-12-31">
+      </label>
+      <p class="form-error" id="editor-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-editor" type="button">Отмена</button>
+        <button class="button button-primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="project-deletion" aria-labelledby="deletion-title" aria-describedby="deletion-description">
+    <h2 id="deletion-title">Удалить проект?</h2>
+    <p id="deletion-description"></p>
+    <form id="deletion-form">
+      <p class="form-error" id="deletion-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-deletion" type="button" autofocus>Отмена</button>
+        <button class="button button-danger" type="submit">Удалить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
